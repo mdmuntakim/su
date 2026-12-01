@@ -33,9 +33,12 @@ jobs:
           is-asset-build: true
 
       # .github/ci.prop pins abiList=arm64-v8a, so only one native toolchain and
-      # one set of JNI libs are built. This is the main speed optimization.
+      # one set of JNI libs are built. The test APK is intentionally skipped.
+      - name: Build native binaries
+        run: python build.py -r -c .github/ci.prop native
+
       - name: Build release APK
-        run: python build.py -r -c .github/ci.prop all
+        run: python build.py -r -c .github/ci.prop app
 
       - name: Stop Gradle
         if: always()
