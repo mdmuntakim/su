@@ -3,6 +3,9 @@ inputs:
   is-asset-build:
     required: false
     default: false
+  setup-ndk:
+    required: false
+    default: 'true'
 runs:
   using: "composite"
   steps:
@@ -103,5 +106,6 @@ runs:
         enableCrossOsArchive: true
 
     - name: Set up NDK
+      if: ${{ inputs.setup-ndk == 'true' }}
       shell: bash
       run: python build.py -v ndk

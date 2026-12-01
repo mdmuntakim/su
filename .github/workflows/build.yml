@@ -25,17 +25,32 @@ jobs:
           submodules: recursive
           fetch-depth: 1
 
-      # Composite action installs JDK, Python, sccache and NDK and restores all caches.
+      # Composite action installs JDK, Python, sccache and (optionally) NDK and restores all caches.
       - name: Setup toolchain
         uses: ./.github/actions/setup
         with:
           is-asset-build: true
+          setup-ndk: false
 
-      # .github/ci.prop pins abiList=arm64-v8a, so only one native toolchain and
-      # one set of JNI libs are built. The test APK is intentionally skipped.
-      - name: Build native binaries
-        run: python build.py -r -c .github/ci.prop native
+      # Native binaries are pre-built and published as release asset "native-arm64-v8a.tar.xz";
+      # fallback builds them once and uploads the asset back for future runs.
+      - name: Restore prebuilt native binaries
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p native/out
+          if gh release download files --repo "$GITHUB_REPOSITORY" --pattern native-arm64-v8a.tar.xz --dir native/out >/dev/null 2>&1; then
+            tar -xf native/out/native-arm64-v8a.tar.xz -C native/out
+            rm -f native/out/native-arm64-v8a.tar.xz
+            echo "Using prebuilt native binaries"
+          else
+            python build.py -r -c .github/ci.prop native
+            tar -cJf native/out/native-arm64-v8a.tar.xz -C native/out arm64-v8a
+            gh release upload files native/out/native-arm64-v8a.tar.xz --repo "$GITHUB_REPOSITORY" --clobber
+          fi
 
+      # .github/ci.prop pins abiList=arm64-v8a, so the prebuilt binaries cover the ABI in use.
+      # The test APK is intentionally skipped.
       - name: Build release APK
         run: python build.py -r -c .github/ci.prop app
 
