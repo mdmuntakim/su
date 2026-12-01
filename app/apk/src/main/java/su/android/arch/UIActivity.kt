@@ -76,7 +76,7 @@ abstract class UIActivity<Binding : ViewDataBinding>
         // Google's platform blur-behind, paired with the translucent Material 3
         // surface colors used by the top app bar and navigation bar.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            window.setBackgroundBlurRadius(24f)
+            window.setBackgroundBlurRadius(24)
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
