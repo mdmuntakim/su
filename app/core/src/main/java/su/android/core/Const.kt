@@ -40,10 +40,10 @@ object Const {
 
     object Url {
         const val PATREON_URL = "https://www.patreon.com/topjohnwu"
-        const val SOURCE_CODE_URL = "https://github.com/mikailamin-master/SuperSU"
+        const val SOURCE_CODE_URL = "https://github.com/mdmuntakim/su"
 
         const val GITHUB_API_URL = "https://api.github.com/"
-        const val GITHUB_PAGE_URL = "https://topjohnwu.github.io/supersu-files/"
+        const val GITHUB_PAGE_URL = "https://github.com/mdmuntakim/su"
         const val INVALID_URL = "https://example.com/"
     }
 

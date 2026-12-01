@@ -251,8 +251,9 @@ impl SuperSUD {
             DbEntryKey::RootAccess => RootAccess::default() as i32,
             DbEntryKey::SuMultiuserMode => MultiuserMode::default() as i32,
             DbEntryKey::SuMntNs => MntNsMode::default().repr,
-            DbEntryKey::DenylistConfig => 0,
-            DbEntryKey::ZygiskConfig => self.is_emulator as i32,
+            // Root hiding (denylist) and Zygisk are enabled by default on a fresh flash.
+            DbEntryKey::DenylistConfig => 1,
+            DbEntryKey::ZygiskConfig => 1,
             DbEntryKey::BootloopCount => 0,
             _ => -1,
         };

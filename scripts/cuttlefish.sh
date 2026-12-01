@@ -19,7 +19,7 @@ run_cvd_bin() {
 }
 
 setup_env() {
-  curl -LO https://github.com/topjohnwu/supersu-files/releases/download/files/cuttlefish-base_1.2.0_amd64.deb
+  curl -LO https://github.com/mdmuntakim/su/releases/download/files/cuttlefish-base_1.2.0_amd64.deb
   sudo apt-get update
   sudo dpkg -i ./cuttlefish-base_*_*64.deb || sudo apt-get install -f
   rm cuttlefish-base_*_*64.deb

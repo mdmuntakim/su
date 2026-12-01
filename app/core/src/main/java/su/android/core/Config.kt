@@ -99,7 +99,11 @@ object Config : PreferenceConfig, DBConfig {
     @JvmField var keepVerity = false
     @JvmField var keepEnc = false
     @JvmField var recovery = false
-    var denyList = false
+    // Root hiding (denylist enforcement) is on by default after flashing.
+    var denyList = true
+
+    // Packages automatically added to the denylist when they are installed.
+    val defaultDenyPackages = setOf("com.dts.freefireth", "com.dts.freefiremax")
 
     var askedHome by preference(Key.ASKED_HOME, false)
     var bootloop by dbSettings(Key.BOOTLOOP, 0)
@@ -130,7 +134,8 @@ object Config : PreferenceConfig, DBConfig {
             LocaleSetting.instance.setLocale(value)
         }
 
-    var zygisk by dbSettings(Key.ZYGISK, Info.isEmulator)
+    // Zygisk is enabled by default after flashing.
+    var zygisk by dbSettings(Key.ZYGISK, true)
     var suManager by dbStrings(Key.SU_MANAGER, "", true)
     var keyStoreRaw by dbStrings(Key.KEYSTORE, "", true)
 

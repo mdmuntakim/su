@@ -55,6 +55,14 @@ open class Receiver : BaseReceiver() {
             Intent.ACTION_PACKAGE_FULLY_REMOVED -> {
                 getPkg(intent)?.let { Shell.cmd("supersu --denylist rm $it").submit() }
             }
+            Intent.ACTION_PACKAGE_ADDED -> {
+                // Auto-hide root from games that detect it (Free Fire).
+                getPkg(intent)?.let { pkg ->
+                    if (pkg in Config.defaultDenyPackages) {
+                        Shell.cmd("supersu --denylist add $pkg").submit()
+                    }
+                }
+            }
             Intent.ACTION_LOCALE_CHANGED -> Shortcuts.setupDynamic(context)
             Intent.ACTION_MY_PACKAGE_REPLACED -> {
                 @Suppress("DEPRECATION")

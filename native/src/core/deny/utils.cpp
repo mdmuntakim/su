@@ -398,6 +398,13 @@ int disable_deny() {
 }
 
 void initialize_denylist() {
+    // Free Fire is hidden from root detection out of the box. Only add installed
+    // packages here; the PACKAGE_ADDED receiver covers installs after flashing.
+    for (const char *pkg : {"com.dts.freefireth", "com.dts.freefiremax"}) {
+        if (get_app_id(pkg) != 0)
+            add_list(pkg, pkg);
+    }
+
     if (!denylist_enforced) {
         if (SuperSUD::Get().get_db_setting(DbEntryKey::DenylistConfig))
             enable_deny();
