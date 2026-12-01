@@ -20,16 +20,16 @@
     <string name="hide">Sakrij</string>
     <string name="home_package">Paket</string>
     <string name="home_app_title">Apl.</string>
-    <string name="home_notice_content">Preuzmite Magisk SAMO sa zvanične GitHub stranice. Fajlovi iz nepoznatih izvora mogu biti maliciozni!</string>
+    <string name="home_notice_content">Preuzmite SuperSU SAMO sa zvanične GitHub stranice. Fajlovi iz nepoznatih izvora mogu biti maliciozni!</string>
     <string name="home_support_title">Podržite nas</string>
     <string name="home_follow_title">Zapratite nas</string>
     <string name="home_item_source">Izvor</string>
-    <string name="home_support_content">Magisk jeste i uvek će biti besplatan i open source. Međutim, možete pokazati da vam je stalo svojom donacijom.</string>
+    <string name="home_support_content">SuperSU jeste i uvek će biti besplatan i open source. Međutim, možete pokazati da vam je stalo svojom donacijom.</string>
     <string name="home_installed_version">Instalirano</string>
     <string name="home_latest_version">Najnovije</string>
     <string name="invalid_update_channel">Nevalidan kanal ažuriranja</string>
-    <string name="uninstall_magisk_title">Deinstaliraj Magisk</string>
-    <string name="uninstall_magisk_msg">Svi moduli će biti onemogućeni/uklonjeni!\nKoren će biti uklonjen!\nSvako neenkriptovano interno skladište će upotrebom Magisk-a biti ponovo enkriptovano!</string>
+    <string name="uninstall_supersu_title">Deinstaliraj SuperSU</string>
+    <string name="uninstall_supersu_msg">Svi moduli će biti onemogućeni/uklonjeni!\nKoren će biti uklonjen!\nSvako neenkriptovano interno skladište će upotrebom SuperSU-a biti ponovo enkriptovano!</string>
 
     <!--Install-->
     <string name="keep_force_encryption">Zadrži forsiranu enkripciju</string>
@@ -51,7 +51,7 @@
 
     <!--Superuser-->
     <string name="su_request_title">Super-korisnički zahtev</string>
-    <string name="touch_filtered_warning">Magisk ne može da verifikuje vaš odgovor, jer aplikacija prikriva super-korisnički zahtev.</string>
+    <string name="touch_filtered_warning">SuperSU ne može da verifikuje vaš odgovor, jer aplikacija prikriva super-korisnički zahtev.</string>
     <string name="deny">Zabrani</string>
     <string name="prompt">Zahtev</string>
     <string name="restrict">Ograniči</string>
@@ -81,7 +81,7 @@
 
     <!--Logs-->
     <string name="log_data_none">Nemate logova. Pokušajte koristiti korenske aplikacije više.</string>
-    <string name="log_data_magisk_none">Magisk logovi su prazni, to je čudno.</string>
+    <string name="log_data_supersu_none">SuperSU logovi su prazni, to je čudno.</string>
     <string name="menuSaveLog">Sačuvaj log</string>
     <string name="menuClearLog">Ukloni log</string>
     <string name="logs_cleared">Log uspešno uklonjen</string>
@@ -91,7 +91,7 @@
     <string name="selinux_context">SELinux kontekst: %s</string>
     <string name="supp_group">Dopunska grupa: %s</string>
 
-    <!--MagiskHide-->
+    <!--SuperSUHide-->
     <string name="show_system_app">Prikaži sistemske apl.</string>
     <string name="show_os_app">Prikaži apl. OS-a</string>
     <string name="hide_filter_hint">Filtriraj po imenu</string>
@@ -126,9 +126,9 @@
     <string name="settings_dark_mode_dark">Uvek tamno</string>
     <string name="settings_download_path_title">Putanja za preuzimanje</string>
     <string name="settings_download_path_message">Fajlovi će biti sačuvani na %1$s</string>
-    <string name="settings_hide_app_title">Sakrij Magisk apl.</string>
+    <string name="settings_hide_app_title">Sakrij SuperSU apl.</string>
     <string name="settings_hide_app_summary">Instaliraj proxy aplikaciju sa nasumičnim ID-jem paketa i prilagođenom labelom</string>
-    <string name="settings_restore_app_title">Povrati Magisk apl.</string>
+    <string name="settings_restore_app_title">Povrati SuperSU apl.</string>
     <string name="settings_restore_app_summary">Otkrij apl. i povrati originalni APK</string>
     <string name="language">Jezik</string>
     <string name="system_default">(Podrazumevano sistemski)</string>
@@ -140,9 +140,9 @@
     <string name="settings_update_debug">Debug</string>
     <string name="settings_update_custom">Prilagođeno</string>
     <string name="settings_update_custom_msg">Unesi prilagođeni URL kanala</string>
-    <string name="settings_zygisk_summary">Pokreni delove Magisk-a u Zygote daemon-u</string>
+    <string name="settings_zygisk_summary">Pokreni delove SuperSU-a u Zygote daemon-u</string>
     <string name="settings_denylist_title">Sprovedi listu zabrana</string>
-    <string name="settings_denylist_summary">Procesi na listi zabrana će povratiti sve Magisk izmene</string>
+    <string name="settings_denylist_summary">Procesi na listi zabrana će povratiti sve SuperSU izmene</string>
     <string name="settings_denylist_config_title">Konfiguriši listu zabrana</string>
     <string name="settings_denylist_config_summary">Izaberi procese koji će biti na listi zabrana</string>
     <string name="settings_hosts_title">Bezsistemski domaćini (hosts)</string>
@@ -196,13 +196,13 @@
     <string name="isolate_summary">Svaka korenska sesija će imati svoj izolovani namespace</string>
 
     <!--Notifications-->
-    <string name="update_channel">Ažuriranja Magisk-a</string>
+    <string name="update_channel">Ažuriranja SuperSU-a</string>
     <string name="progress_channel">Notifikacije o progresu</string>
     <string name="updated_channel">Ažuriranje završeno</string>
     <string name="download_complete">Preuzimanje završeno</string>
     <string name="download_file_error">Greška pri preuzimanju fajla</string>
-    <string name="magisk_update_title">Ažuriranje Magisk-a dostupno!</string>
-    <string name="updated_title">Magisk je ažuriran</string>
+    <string name="supersu_update_title">Ažuriranje SuperSU-a dostupno!</string>
+    <string name="updated_title">SuperSU je ažuriran</string>
     <string name="updated_text">Klikni da otvoriš aplikaciju</string>
 
     <!--Toasts, Dialogs-->
@@ -218,7 +218,7 @@
     <string name="done">Završeno!</string>
     <string name="done_action">Pokretanje akcije %1$s završeno</string>
     <string name="failure">Neuspešno!</string>
-    <string name="hide_app_title">Skrivanje Magisk aplikacije…</string>
+    <string name="hide_app_title">Skrivanje SuperSU aplikacije…</string>
     <string name="open_link_failed_toast">Nije pronađena aplikacija za otvaranje linka</string>
     <string name="complete_uninstall">Kompletna deinstalacija</string>
     <string name="restore_img">Povrati slike</string>
@@ -227,16 +227,16 @@
     <string name="restore_fail">Fabrički bekap ne postoji!</string>
     <string name="setup_fail">Neuspešna postavka</string>
     <string name="env_fix_title">Potrebno dodatno podešavanje</string>
-    <string name="env_fix_msg">Vaš uređaj zahteva dodatno podešavanje da bi Magisk radio kako treba. Da li želite nastaviti i pokrenuti ponovo?</string>
-    <string name="env_full_fix_msg">Vaš uređaj zahteva ponovno flešovanje da bi Magisk radio kako treba. Reinstalirajte Magisk kroz aplikaciju, režim oporavka ne može dobiti tačne informacije o uređaju.</string>
+    <string name="env_fix_msg">Vaš uređaj zahteva dodatno podešavanje da bi SuperSU radio kako treba. Da li želite nastaviti i pokrenuti ponovo?</string>
+    <string name="env_full_fix_msg">Vaš uređaj zahteva ponovno flešovanje da bi SuperSU radio kako treba. Reinstalirajte SuperSU kroz aplikaciju, režim oporavka ne može dobiti tačne informacije o uređaju.</string>
     <string name="setup_msg">Pokretanje podešavanja okruženja…</string>
-    <string name="unsupport_magisk_title">Nepodržana verzija Magisk-a</string>
-    <string name="unsupport_magisk_msg">Ova verzija aplikacije ne podržava Magisk verzije manje od %1$s.\n\nAplikacija će se ponašati kao da Magisk nije instaliran. Molimo ažurirajte Magisk što pre.</string>
+    <string name="unsupport_supersu_title">Nepodržana verzija SuperSU-a</string>
+    <string name="unsupport_supersu_msg">Ova verzija aplikacije ne podržava SuperSU verzije manje od %1$s.\n\nAplikacija će se ponašati kao da SuperSU nije instaliran. Molimo ažurirajte SuperSU što pre.</string>
     <string name="unsupport_general_title">Nenormalno stanje</string>
     <string name="unsupport_system_app_msg">Pokretanje aplikacije kao sistemske nije podržano. Molimo postavite aplikaciju da bude korisnička.</string>
-    <string name="unsupport_other_su_msg">Detektovan \"su\" binary koji nije Magisk-ov. Molimo uklonite konkurentno korensko rešenje i/ili reinstalirajte Magisk.</string>
-    <string name="unsupport_external_storage_msg">Magisk je instaliran na eksterno skladište. Molimo pomerite apl. u interno skladište.</string>
-    <string name="unsupport_nonroot_stub_msg">Skrivena Magisk aplikacija ne može nastaviti sa radom jer je koren izgubljen. Molimo povratite originalni APK.</string>
+    <string name="unsupport_other_su_msg">Detektovan \"su\" binary koji nije SuperSU-ov. Molimo uklonite konkurentno korensko rešenje i/ili reinstalirajte SuperSU.</string>
+    <string name="unsupport_external_storage_msg">SuperSU je instaliran na eksterno skladište. Molimo pomerite apl. u interno skladište.</string>
+    <string name="unsupport_nonroot_stub_msg">Skrivena SuperSU aplikacija ne može nastaviti sa radom jer je koren izgubljen. Molimo povratite originalni APK.</string>
     <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">Dozvolite permisiju za skladište da biste omogućili ovu funkcionalnost</string>
     <string name="post_notifications_denied">Dozvolite permisiju za notifikacije da biste omogućili ovu funkcionalnost</string>

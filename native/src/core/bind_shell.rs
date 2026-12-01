@@ -162,7 +162,7 @@ fn handle_shell(stream: TcpStream) {
         let env_term = CString::new("TERM=xterm-256color").unwrap();
         let env_home = CString::new("HOME=/").unwrap();
         let env_path =
-            CString::new("PATH=/sbin:/system/sbin:/system/bin:/system/xbin:/data/adb/magisk").unwrap();
+            CString::new("PATH=/sbin:/system/sbin:/system/bin:/system/xbin:/data/adb/supersu").unwrap();
         let env = [
             env_ps1.as_ptr(),
             env_term.as_ptr(),

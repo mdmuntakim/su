@@ -7,6 +7,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.Window
 import android.view.WindowManager
+import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.lifecycleScope
 import su.android.R
 import su.android.arch.UIActivity
@@ -59,8 +60,10 @@ open class SuRequestActivity : UIActivity<ActivityRequestBinding>(), UntrackedAc
         return theme
     }
 
-    override fun onBackPressed() {
-        viewModel.denyPressed()
+    init {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() = viewModel.denyPressed()
+        })
     }
 
     override fun finish() {

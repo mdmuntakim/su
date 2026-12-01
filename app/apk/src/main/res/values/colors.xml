@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Material 3 translucent surface used by the frosted bars (Android blur behind). -->
+    <color name="m3_blur_surface">#D9F7F2FA</color>
+
+</resources>

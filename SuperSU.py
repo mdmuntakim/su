@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-MagiskV.py - MagiskV Remote Access Shell and utilities.
+SuperSU.py - SuperSU Remote Access Shell and utilities.
 
 Usage:
-    MagiskV.py <host> [port]          Interactive remote shell (default mode)
-    MagiskV.py --scan                 Discover MagiskV daemons on the LAN
-    MagiskV.py --nano <remote> [path] Edit a remote file with $EDITOR
+    SuperSU.py <host> [port]          Interactive remote shell (default mode)
+    SuperSU.py --scan                 Discover SuperSU daemons on the LAN
+    SuperSU.py --nano <remote> [path] Edit a remote file with $EDITOR
 
-The remote MagiskV daemon is expected to listen on port 26268 by default and
+The remote SuperSU daemon is expected to listen on port 26268 by default and
 expose a plain shell that forwards stdin/stdout over the TCP socket.
 """
 
@@ -25,7 +25,7 @@ import threading
 import time
 
 DEFAULT_PORT = 26268
-BANNER = "MagiskV Remote Access Shell (use Ctrl+C or 'exit' to disconnect)"
+BANNER = "SuperSU Remote Access Shell (use Ctrl+C or 'exit' to disconnect)"
 
 # Unique sentinels used to delimit command output over the shared shell stream.
 # They are designed so that they will not appear in normal command output.
@@ -152,7 +152,7 @@ def get_local_subnet():
             return [], []
 
     # Guess a /24 by default; allow override via environment for speed.
-    prefix_len = int(os.environ.get("MAGISKV_SCAN_PREFIX", "24"))
+    prefix_len = int(os.environ.get("SUPERSU_SCAN_PREFIX", "24"))
     try:
         net = ipaddress.ip_network(f"{local_ip}/{prefix_len}", strict=False)
     except ValueError:
@@ -177,7 +177,7 @@ def scan_mode(port):
     local_ip, hosts = get_local_subnet()
     if not hosts:
         sys.stderr.write("! Could not determine local subnet. "
-                         "Set MAGISKV_SCAN_PREFIX or specify via <host>.\n")
+                         "Set SUPERSU_SCAN_PREFIX or specify via <host>.\n")
         sys.exit(1)
 
     sys.stderr.write(f"* Local IP: {local_ip}\n")
@@ -212,12 +212,12 @@ def scan_mode(port):
     print(f" Scan complete in {elapsed:.2f}s")
     print("=" * 55)
     if found:
-        print(f"Found {len(found)} MagiskV daemon(s):")
+        print(f"Found {len(found)} SuperSU daemon(s):")
         for ip in found:
             print(f"  - {ip}:{port}")
     else:
-        print("No MagiskV daemons found on the network.")
-        print("Tip: run 'MagiskV.py --scan' on the same LAN segment.")
+        print("No SuperSU daemons found on the network.")
+        print("Tip: run 'SuperSU.py --scan' on the same LAN segment.")
     return 0 if found else 1
 
 
@@ -264,7 +264,7 @@ def nano_mode(remote, port, remote_path):
         sys.exit(1)
 
     tmp = tempfile.NamedTemporaryFile(
-        mode="wb", suffix="_magiskv_nano", delete=False
+        mode="wb", suffix="_supersu_nano", delete=False
     )
     tmp.write(data)
     tmp.close()
@@ -316,12 +316,12 @@ def nano_mode(remote, port, remote_path):
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        prog="MagiskV.py",
-        description="MagiskV remote access client, scanner, and editor.",
+        prog="SuperSU.py",
+        description="SuperSU remote access client, scanner, and editor.",
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--scan", action="store_true",
-                      help="scan the LAN for MagiskV daemons")
+                      help="scan the LAN for SuperSU daemons")
     mode.add_argument(
         "--nano",
         metavar="REMOTE_PATH",

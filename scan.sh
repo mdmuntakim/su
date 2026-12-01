@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 #
-# scan.sh - Discover MagiskV daemons on the local LAN.
+# scan.sh - Discover SuperSU daemons on the local LAN.
 #
-# The MagiskV daemon (Magisk) listens on port 26268 by default. This script
+# The SuperSU daemon (SuperSU) listens on port 26268 by default. This script
 # enumerates every host on the local /24 subnet and performs a fast parallel
 # TCP connect-probe against that port. Any host that accepts the connection is
-# reported as a MagiskV daemon.
+# reported as a SuperSU daemon.
 #
 # Usage:
 #     ./scan.sh                  # scan on the default port (26268)
 #     ./scan.sh 27555            # scan on an alternate port
-#     MAGISKV_SCAN_PREFIX=16 ./scan.sh   # scan a /16 (limited to 2000 hosts)
+#     SUPERSU_SCAN_PREFIX=16 ./scan.sh   # scan a /16 (limited to 2000 hosts)
 #     ./scan.sh --subnet 192.168.1       # scan a specific /24 (no auto-detect)
 #
 # Requires: bash, nc (netcat) preferably, or /dev/tcp fallback, plus `timeout`.
@@ -19,7 +19,7 @@
 set -euo pipefail
 
 PORT="${DEFAULT_PORT:-26268}"
-PREFIX_LEN="${MAGISKV_SCAN_PREFIX:-24}"
+PREFIX_LEN="${SUPERSU_SCAN_PREFIX:-24}"
 TIMEOUT_MS=300          # per-host connect timeout (ms)
 MAX_PARALLEL=200        # max concurrent background probes
 SUBNET_OVERRIDE=""
@@ -100,7 +100,7 @@ END_INT="${RANGE[1]}"
 count=$(( END_INT - START_INT + 1 ))
 if (( count > 2000 )); then
     echo "! Subnet prefix /${PREFIX_LEN} is too large (>2000 hosts). " \
-         "Set MAGISKV_SCAN_PREFIX=24 (or smaller) or use --subnet." >&2
+         "Set SUPERSU_SCAN_PREFIX=24 (or smaller) or use --subnet." >&2
     exit 1
 fi
 
@@ -166,13 +166,13 @@ echo "=========================================================="
 echo " Scan complete"
 echo "=========================================================="
 if (( ${#FOUND[@]} > 0 )); then
-    echo "Found ${#FOUND[@]} MagiskV daemon(s):"
+    echo "Found ${#FOUND[@]} SuperSU daemon(s):"
     for ip in "${FOUND[@]}"; do
         [[ -n "$ip" ]] && echo "  - ${ip}:${PORT}"
     done
     exit 0
 else
-    echo "No MagiskV daemons found on the network."
-    echo "Tip: run 'MagiskV.py --scan' on the same LAN segment."
+    echo "No SuperSU daemons found on the network."
+    echo "Tip: run 'SuperSU.py --scan' on the same LAN segment."
     exit 1
 fi

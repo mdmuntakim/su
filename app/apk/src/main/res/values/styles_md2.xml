@@ -10,7 +10,7 @@
 
     <!--endregion-->
 
-    <style name="Foundation.PopupMenu" parent="Widget.MaterialComponents.PopupMenu">
+    <style name="Foundation.PopupMenu" parent="Widget.Material3.PopupMenu">
         <item name="android:itemTextAppearance">@style/AppearanceFoundation.Caption</item>
         <item name="android:textStyle">bold</item>
     </style>
@@ -19,6 +19,24 @@
         <item name="android:includeFontPadding">false</item>
         <item name="actionBarSize">@dimen/internal_action_bar_size</item>
         <item name="popupMenuStyle">@style/Foundation.PopupMenu</item>
+
+        <!-- Material 3 color roles derived from the SuperSU palette -->
+        <item name="colorPrimaryContainer">?colorPrimaryVariant</item>
+        <item name="colorOnPrimaryContainer">?colorOnPrimary</item>
+        <item name="colorSecondaryContainer">?colorSecondaryVariant</item>
+        <item name="colorOnSecondaryContainer">?colorOnSecondary</item>
+        <item name="colorTertiary">?colorSecondary</item>
+        <item name="colorOnTertiary">?colorOnSecondary</item>
+        <item name="colorTertiaryContainer">?colorSecondaryVariant</item>
+        <item name="colorOnTertiaryContainer">?colorOnSecondary</item>
+        <item name="colorErrorContainer">?colorError</item>
+        <item name="colorOnErrorContainer">?colorOnError</item>
+        <item name="colorOutline">?colorDisabled</item>
+        <item name="colorSurfaceContainerLowest">?colorSurface</item>
+        <item name="colorSurfaceContainerLow">?colorSurface</item>
+        <item name="colorSurfaceContainer">?colorSurfaceVariant</item>
+        <item name="colorSurfaceContainerHigh">?colorSurfaceSurfaceVariant</item>
+        <item name="colorSurfaceContainerHighest">?colorSurfaceSurfaceVariant</item>
     </style>
 
     <style name="Foundation.Floating" parent="Empty">

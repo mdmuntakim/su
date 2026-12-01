@@ -1,4 +1,4 @@
-use crate::daemon::MagiskD;
+use crate::daemon::SuperSUD;
 use crate::consts::DEFAULT_ADDR;
 use base::{debug, error, info, warn};
 
@@ -8,7 +8,7 @@ use std::process::Command;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
-pub fn start_v_api_if_enabled(daemon: &MagiskD) {
+pub fn start_v_api_if_enabled(daemon: &SuperSUD) {
     if daemon.v_api_started.swap(true, Ordering::AcqRel) {
         return;
     }
@@ -58,12 +58,12 @@ fn start_discovery_server(http_port: String) {
             match socket.recv_from(&mut buf) {
                 Ok((len, src)) => {
                     let msg = String::from_utf8_lossy(&buf[..len]);
-                    if msg.trim() != "MAGISKV_DISCOVER_V1" {
+                    if msg.trim() != "SUPERSU_DISCOVER_V1" {
                         continue;
                     }
                     debug!("Discovery request from {}", src);
                     let reply = format!(
-                        r#"{{"magic":"MAGISKV","version":1,"port":{},"status":"ok"}}"#,
+                        r#"{{"magic":"SUPERSU","version":1,"port":{},"status":"ok"}}"#,
                         http_port
                     );
                     let _ = socket.send_to(reply.as_bytes(), src);

@@ -73,6 +73,12 @@ abstract class UIActivity<Binding : ViewDataBinding>
 
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
+        // Google's platform blur-behind, paired with the translucent Material 3
+        // surface colors used by the top app bar and navigation bar.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            window.setBackgroundBlurRadius(24f)
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             window?.decorView?.post {
                 // If navigation bar is short enough (gesture navigation enabled), make it transparent

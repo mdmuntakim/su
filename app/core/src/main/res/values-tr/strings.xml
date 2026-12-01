@@ -19,16 +19,16 @@
     <string name="hide">Gizle</string>
     <string name="home_package">Paket</string>
     <string name="home_app_title">Uygulama</string>
-    <string name="home_notice_content">Magisk\'i YALNIZCA resmi GitHub sayfasından indirin. Bilinmeyen kaynaklardan gelen dosyalar kötü amaçlı olabilir!</string>
+    <string name="home_notice_content">SuperSU\'i YALNIZCA resmi GitHub sayfasından indirin. Bilinmeyen kaynaklardan gelen dosyalar kötü amaçlı olabilir!</string>
     <string name="home_support_title">Bize Destek Olun</string>
     <string name="home_follow_title">Bizi Takip Edin</string>
     <string name="home_item_source">Kaynak</string>
-    <string name="home_support_content">Magisk ücretsizdir, açık kaynaklıdır ve her zaman öyle kalacaktır. Ancak, bağış yaparak bize değer verdiğinizi gösterebilirsiniz.</string>
+    <string name="home_support_content">SuperSU ücretsizdir, açık kaynaklıdır ve her zaman öyle kalacaktır. Ancak, bağış yaparak bize değer verdiğinizi gösterebilirsiniz.</string>
     <string name="home_installed_version">Yüklü</string>
     <string name="home_latest_version">En Son</string>
     <string name="invalid_update_channel">Geçersiz güncelleme kanalı</string>
-    <string name="uninstall_magisk_title">Magisk\'i Kaldır</string>
-    <string name="uninstall_magisk_msg">Tüm modüller devre dışı bırakılacak/kaldırılacak!\nRoot kaldırılacak!\nMagisk kullanılarak şifresi çözülen dahili depolama birimleri yeniden şifrelenecek!</string>
+    <string name="uninstall_supersu_title">SuperSU\'i Kaldır</string>
+    <string name="uninstall_supersu_msg">Tüm modüller devre dışı bırakılacak/kaldırılacak!\nRoot kaldırılacak!\nSuperSU kullanılarak şifresi çözülen dahili depolama birimleri yeniden şifrelenecek!</string>
 
     <!--Install-->
     <string name="keep_force_encryption">Zorunlu Şifrelemeyi Koru</string>
@@ -50,7 +50,7 @@
 
     <!--Superuser-->
     <string name="su_request_title">Süper Kullanıcı İsteği</string>
-    <string name="touch_filtered_warning">Bir uygulama Süper Kullanıcı isteğini engellediği için Magisk yanıtınızı doğrulayamıyor.</string>
+    <string name="touch_filtered_warning">Bir uygulama Süper Kullanıcı isteğini engellediği için SuperSU yanıtınızı doğrulayamıyor.</string>
     <string name="deny">Reddet</string>
     <string name="prompt">Sor</string>
     <string name="restrict">Kısıtla</string>
@@ -80,7 +80,7 @@
 
     <!--Logs-->
     <string name="log_data_none">Günlüğünüz temiz. Root uygulamalarınızı daha fazla kullanmayı deneyin.</string>
-    <string name="log_data_magisk_none">Magisk günlükleri boş, bu garip.</string>
+    <string name="log_data_supersu_none">SuperSU günlükleri boş, bu garip.</string>
     <string name="menuSaveLog">Günlüğü Kaydet</string>
     <string name="menuClearLog">Günlüğü Şimdi Temizle</string>
     <string name="logs_cleared">Günlük başarıyla temizlendi</string>
@@ -90,7 +90,7 @@
     <string name="selinux_context">SELinux bağlamı: %s</string>
     <string name="supp_group">Ek grup: %s</string>
 
-    <!--MagiskHide-->
+    <!--SuperSUHide-->
     <string name="show_system_app">Sistem Uygulamalarını Göster</string>
     <string name="show_os_app">İS Uygulamalarını Göster</string>
     <string name="hide_filter_hint">Ada göre filtrele</string>
@@ -125,9 +125,9 @@
     <string name="settings_dark_mode_dark">Her Zaman Karanlık</string>
     <string name="settings_download_path_title">İndirme Yolu</string>
     <string name="settings_download_path_message">Dosyalar %1$s konumuna kaydedilecek</string>
-    <string name="settings_hide_app_title">Magisk Uygulamasını Gizle</string>
+    <string name="settings_hide_app_title">SuperSU Uygulamasını Gizle</string>
     <string name="settings_hide_app_summary">Rastgele bir paket kimliği ve özel uygulama etiketi ile bir proxy uygulaması yükleyin</string>
-    <string name="settings_restore_app_title">Magisk Uygulamasını Geri Yükle</string>
+    <string name="settings_restore_app_title">SuperSU Uygulamasını Geri Yükle</string>
     <string name="settings_restore_app_summary">Uygulamanın gizliliğini kaldırın ve orijinal APK\'yi geri yükleyin</string>
     <string name="language">Dil</string>
     <string name="system_default">(Sistem Varsayılanı)</string>
@@ -139,9 +139,9 @@
     <string name="settings_update_debug">Hata Ayıklama</string>
     <string name="settings_update_custom">Özel</string>
     <string name="settings_update_custom_msg">Özel bir kanal URL\'si girin</string>
-    <string name="settings_zygisk_summary">Magisk\'in bazı kısımlarını Zygote daemon içinde çalıştırın</string>
+    <string name="settings_zygisk_summary">SuperSU\'in bazı kısımlarını Zygote daemon içinde çalıştırın</string>
     <string name="settings_denylist_title">Red Listesini Uygula</string>
-    <string name="settings_denylist_summary">Red listesindeki işlemlerin tüm Magisk değişiklikleri geri alınacak</string>
+    <string name="settings_denylist_summary">Red listesindeki işlemlerin tüm SuperSU değişiklikleri geri alınacak</string>
     <string name="settings_denylist_config_title">Red Listesini Yapılandır</string>
     <string name="settings_denylist_config_summary">Red listesine dahil edilecek işlemleri seçin</string>
     <string name="settings_hosts_title">Sistemsiz Hosts</string>
@@ -195,13 +195,13 @@
     <string name="isolate_summary">Her root oturumunun kendi yalıtılmış ad alanı olacaktır</string>
 
     <!--Notifications-->
-    <string name="update_channel">Magisk güncellemeleri</string>
+    <string name="update_channel">SuperSU güncellemeleri</string>
     <string name="progress_channel">İlerleme bildirimleri</string>
     <string name="updated_channel">Güncelleme tamamlandı</string>
     <string name="download_complete">İndirme tamamlandı</string>
     <string name="download_file_error">Dosya indirilirken hata oluştu</string>
-    <string name="magisk_update_title">Magisk güncellemesi mevcut!</string>
-    <string name="updated_title">Magisk güncellendi</string>
+    <string name="supersu_update_title">SuperSU güncellemesi mevcut!</string>
+    <string name="updated_title">SuperSU güncellendi</string>
     <string name="updated_text">Uygulamayı açmak için dokunun</string>
 
     <!--Toasts, Dialogs-->
@@ -217,7 +217,7 @@
     <string name="done">Bitti!</string>
     <string name="done_action">%1$s eylemi tamamlandı</string>
     <string name="failure">Başarısız!</string>
-    <string name="hide_app_title">Magisk uygulaması gizleniyor…</string>
+    <string name="hide_app_title">SuperSU uygulaması gizleniyor…</string>
     <string name="open_link_failed_toast">Bağlantıyı açacak bir uygulama bulunamadı</string>
     <string name="complete_uninstall">Tamamen Kaldır</string>
     <string name="restore_img">İmajları Geri Yükle</string>
@@ -226,16 +226,16 @@
     <string name="restore_fail">Stok yedeği mevcut değil!</string>
     <string name="setup_fail">Kurulum başarısız oldu</string>
     <string name="env_fix_title">Ek Kurulum Gerektiriyor</string>
-    <string name="env_fix_msg">Cihazınızın Magisk\'in düzgün çalışması için ek kuruluma ihtiyacı var. Devam edip yeniden başlatmak ister misiniz?</string>
-    <string name="env_full_fix_msg">Cihazınızın düzgün çalışması için Magisk\'i yeniden flaşlamanız gerekiyor. Lütfen Magisk\'i uygulama içinden yeniden kurun, Kurtarma modu doğru cihaz bilgisini alamaz.</string>
+    <string name="env_fix_msg">Cihazınızın SuperSU\'in düzgün çalışması için ek kuruluma ihtiyacı var. Devam edip yeniden başlatmak ister misiniz?</string>
+    <string name="env_full_fix_msg">Cihazınızın düzgün çalışması için SuperSU\'i yeniden flaşlamanız gerekiyor. Lütfen SuperSU\'i uygulama içinden yeniden kurun, Kurtarma modu doğru cihaz bilgisini alamaz.</string>
     <string name="setup_msg">Çalışma ortamı kuruluyor…</string>
-    <string name="unsupport_magisk_title">Desteklenmeyen Magisk Sürümü</string>
-    <string name="unsupport_magisk_msg">Uygulamanın bu sürümü, %1$s sürümünden daha düşük Magisk sürümlerini desteklemiyor.\n\nUygulama, Magisk yüklü değilmiş gibi davranacaktır. Lütfen Magisk\'i en kısa sürede güncelleyin.</string>
+    <string name="unsupport_supersu_title">Desteklenmeyen SuperSU Sürümü</string>
+    <string name="unsupport_supersu_msg">Uygulamanın bu sürümü, %1$s sürümünden daha düşük SuperSU sürümlerini desteklemiyor.\n\nUygulama, SuperSU yüklü değilmiş gibi davranacaktır. Lütfen SuperSU\'i en kısa sürede güncelleyin.</string>
     <string name="unsupport_general_title">Anormal Durum</string>
     <string name="unsupport_system_app_msg">Bu uygulamanın bir sistem uygulaması olarak çalıştırılması desteklenmiyor. Lütfen uygulamayı bir kullanıcı uygulamasına geri döndürün.</string>
-    <string name="unsupport_other_su_msg">Magisk\'e ait olmayan bir "su" ikili dosyası tespit edildi. Lütfen rakip root çözümlerini kaldırın ve/veya Magisk\'i yeniden yükleyin.</string>
-    <string name="unsupport_external_storage_msg">Magisk harici depolamaya kurulmuş. Lütfen uygulamayı dahili depolamaya taşıyın.</string>
-    <string name="unsupport_nonroot_stub_msg">Gizlenmiş Magisk uygulaması, root kaybolduğu için çalışmaya devam edemiyor. Lütfen orijinal APK\'yi geri yükleyin.</string>
+    <string name="unsupport_other_su_msg">SuperSU\'e ait olmayan bir "su" ikili dosyası tespit edildi. Lütfen rakip root çözümlerini kaldırın ve/veya SuperSU\'i yeniden yükleyin.</string>
+    <string name="unsupport_external_storage_msg">SuperSU harici depolamaya kurulmuş. Lütfen uygulamayı dahili depolamaya taşıyın.</string>
+    <string name="unsupport_nonroot_stub_msg">Gizlenmiş SuperSU uygulaması, root kaybolduğu için çalışmaya devam edemiyor. Lütfen orijinal APK\'yi geri yükleyin.</string>
     <string name="unsupport_nonroot_stub_title">@string/settings_restore_app_title</string>
     <string name="external_rw_permission_denied">Bu işlevi etkinleştirmek için depolama izni verin</string>
     <string name="post_notifications_denied">Bu işlevi etkinleştirmek için bildirim izni verin</string>

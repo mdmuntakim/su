@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# nano.sh - Edit a remote file over a MagiskV shell.
+# nano.sh - Edit a remote file over a SuperSU shell.
 #
-# The MagiskV daemon (Magisk) listens on port 26268 and exposes a shell over a
+# The SuperSU daemon (SuperSU) listens on port 26268 and exposes a shell over a
 # plain TCP socket. This script uses that shell to download a remote file
 # (base64-encoded, so binary files are safe), opens it in $EDITOR (or nano),
 # and uploads the modified contents back when the editor exits.
@@ -22,11 +22,11 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 REMOTE_PATH=""
 HOST=""
-PORT="${MAGISKV_PORT:-26268}"
+PORT="${SUPERSU_PORT:-26268}"
 
 if [[ $# -lt 2 ]]; then
     echo "Usage: $0 <host> <remote_path> [port]" >&2
-    echo "       $0 <host> <port> <remote_path>   (use MAGISKV_PORT)" >&2
+    echo "       $0 <host> <port> <remote_path>   (use SUPERSU_PORT)" >&2
     exit 1
 fi
 

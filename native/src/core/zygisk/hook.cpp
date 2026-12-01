@@ -277,12 +277,10 @@ inline void *unwind_get_region_start(_Unwind_Context *ctx) {
 
 // As we use NativeBridgeRuntimeCallbacks to reload native bridge and to hook jni functions,
 // we need to find it by the native bridge's unwind context.
-// For abis that use registers to pass arguments, i.e. arm32, arm64, x86_64, the registers are
-// caller-saved, and they are not preserved in the unwind context. However, they will be saved
-// into the callee-saved registers, so we will search the callee-saved registers for the second
-// argument, which is the pointer to NativeBridgeRuntimeCallbacks.
-// For x86, whose abi uses stack to pass arguments, we can directly get the pointer to
-// NativeBridgeRuntimeCallbacks from the stack.
+// For the supported register-based ABIs (arm32, arm64 and riscv64) the argument registers are
+// caller-saved and therefore not preserved in the unwind context. They are spilled into
+// callee-saved registers, so we look there for the second argument, which is the pointer to
+// NativeBridgeRuntimeCallbacks.
 static const NativeBridgeRuntimeCallbacks* find_runtime_callbacks(struct _Unwind_Context *ctx) {
     // Find the writable memory region of libart.so, where the NativeBridgeRuntimeCallbacks is located.
     auto [start, end] = []()-> tuple<uintptr_t, uintptr_t> {
@@ -306,24 +304,6 @@ static const NativeBridgeRuntimeCallbacks* find_runtime_callbacks(struct _Unwind
 #elif defined(__arm__)
     // r4-r10 are callee-saved registers
     for (int i = 4; i <= 10; ++i) {
-        auto val = static_cast<uintptr_t>(_Unwind_GetGR(ctx, i));
-        ZLOGV("r%d = %p\n", i, reinterpret_cast<void *>(val));
-        if (val >= start && val < end)
-            return reinterpret_cast<const NativeBridgeRuntimeCallbacks*>(val);
-    }
-#elif defined(__i386__)
-    // get ebp, which points to the bottom of the stack frame
-    auto ebp = static_cast<uintptr_t>(_Unwind_GetGR(ctx, 5));
-    // 1 pointer size above ebp is the old ebp
-    // 2 pointer sizes above ebp is the return address
-    // 3 pointer sizes above ebp is the 2nd arg
-    auto val = *reinterpret_cast<uintptr_t *>(ebp + 3 * sizeof(void *));
-    ZLOGV("ebp + 3 * ptr_size = %p\n", reinterpret_cast<void *>(val));
-    if (val >= start && val < end)
-        return reinterpret_cast<const NativeBridgeRuntimeCallbacks*>(val);
-#elif defined(__x86_64__)
-    // r12-r15 and rbx are callee-saved registers, but the compiler is likely to use them reversely
-    for (int i : {3, 15, 14, 13, 12}) {
         auto val = static_cast<uintptr_t>(_Unwind_GetGR(ctx, i));
         ZLOGV("r%d = %p\n", i, reinterpret_cast<void *>(val));
         if (val >= start && val < end)

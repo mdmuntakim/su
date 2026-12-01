@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="WidgetFoundation.Appbar" parent="Widget.MaterialComponents.AppBarLayout.Surface" />
+    <style name="WidgetFoundation.Appbar" parent="Widget.Material3Expressive.AppBarLayout">
+        <item name="android:background">@color/m3_blur_surface</item>
+    </style>
 
-    <style name="WidgetFoundation.Toolbar" parent="Widget.MaterialComponents.Toolbar.Surface">
+    <style name="WidgetFoundation.NavigationBar" parent="Widget.Material3Expressive.BottomNavigationView">
+        <item name="android:background">@color/m3_blur_surface</item>
+    </style>
+
+    <style name="WidgetFoundation.Toolbar" parent="Widget.Material3Expressive.Toolbar.Surface">
         <item name="titleTextAppearance">@style/AppearanceFoundation.Title</item>
         <item name="titleTextColor">?colorOnSurface</item>
         <item name="subtitleTextAppearance">@style/AppearanceFoundation.Caption</item>
@@ -11,11 +17,11 @@
         <item name="android:background">@android:color/transparent</item>
         <item name="contentInsetStartWithNavigation">0dp</item>
         <item name="android:layout_height">?actionBarSize</item>
-        <item name="android:theme">@style/ThemeOverlay.MaterialComponents.ActionBar</item>
+        <item name="android:theme">@style/ThemeOverlay.Material3.Toolbar.Surface</item>
     </style>
 
 
-    <style name="WidgetFoundation.Card" parent="Widget.MaterialComponents.CardView">
+    <style name="WidgetFoundation.Card" parent="Widget.Material3.CardView.Filled">
         <item name="android:focusable">auto</item>
         <item name="cardBackgroundColor">?colorSurfaceVariant</item>
         <item name="cardCornerRadius">@dimen/l_50</item>
@@ -34,14 +40,12 @@
     </style>
 
 
-    <style name="WidgetFoundation.Button" parent="Widget.MaterialComponents.Button">
-        <item name="android:textStyle">bold</item>
+    <style name="WidgetFoundation.Button" parent="Widget.Material3Expressive.Button">
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">@dimen/l_50</item>
     </style>
 
-    <style name="WidgetFoundation.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
-        <item name="android:textStyle">bold</item>
+    <style name="WidgetFoundation.Button.Outlined" parent="Widget.Material3Expressive.Button.OutlinedButton">
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">@dimen/l_50</item>
         <item name="strokeColor">?colorPrimary</item>
@@ -55,8 +59,7 @@
         <item name="iconTint">@color/color_error_transient</item>
     </style>
 
-    <style name="WidgetFoundation.Button.Text" parent="Widget.MaterialComponents.Button.TextButton">
-        <item name="android:textStyle">bold</item>
+    <style name="WidgetFoundation.Button.Text" parent="Widget.Material3Expressive.Button.TextButton">
         <item name="iconGravity">textStart</item>
         <item name="iconPadding">@dimen/l_50</item>
     </style>
@@ -98,12 +101,12 @@
         <item name="tint">@color/color_on_primary_transient</item>
     </style>
 
-    <style name="WidgetFoundation.Checkbox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+    <style name="WidgetFoundation.Checkbox" parent="Widget.Material3.CompoundButton.CheckBox">
         <item name="android:paddingStart">@dimen/l1</item>
         <item name="android:paddingEnd">@dimen/l1</item>
     </style>
 
-    <style name="WidgetFoundation.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+    <style name="WidgetFoundation.RadioButton" parent="Widget.Material3.CompoundButton.RadioButton">
         <item name="android:paddingStart">@dimen/l1</item>
         <item name="android:paddingEnd">@dimen/l1</item>
     </style>
