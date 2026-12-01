@@ -30,7 +30,7 @@ jobs:
         uses: ./.github/actions/setup
         with:
           is-asset-build: true
-          setup-ndk: false
+          setup-ndk: true
 
       # Native binaries are pre-built and published as release asset "native-arm64-v8a.tar.xz";
       # fallback builds them once and uploads the asset back for future runs.
