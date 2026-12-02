@@ -49,8 +49,8 @@ class HomeFragment : BaseFragment<FragmentHomeMd2Binding>(), MenuProvider {
         super.onCreateView(inflater, container, savedInstanceState)
 
         // If titles are squished, hide icons
-        with(binding.homeSuperSUWrapper) {
-            checkTitle(homeSuperSUTitle, homeSuperSUIcon)
+        with(binding.homeSupersuWrapper) {
+            checkTitle(homeSupersuTitle, homeSupersuIcon)
         }
         with(binding.homeManagerWrapper) {
             checkTitle(homeManagerTitle, homeManagerIcon)
